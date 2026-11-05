@@ -3,6 +3,7 @@ import "fmt"
 import ("encoding/json"
 		"os"
 )
+import "strings"
 
 func saveStudentsToFile(){
 	data, err := json.MarshalIndent(students, "", "  ")
@@ -55,6 +56,22 @@ type student struct {
 var students []student
 var nextID = 1
 
+func studentExists(students []student, addStudent student) bool {
+
+	name := strings.TrimSpace(addStudent.Name)
+	surname := strings.TrimSpace(addStudent.Surname)
+
+	for _, student := range students {
+		if strings.EqualFold(strings.TrimSpace(student.Name), name) && 
+		   strings.EqualFold(strings.TrimSpace(student.Surname), surname) {
+
+			return true
+		}
+	}
+	return false
+}
+
+
 func addStudent() {
 	var s student
 	var grade float64
@@ -68,6 +85,14 @@ func addStudent() {
 
 			fmt.Print("Surname: ")
 			fmt.Scan(&s.Surname)
+
+			s.Name = strings.TrimSpace(s.Name)
+			s.Surname = strings.TrimSpace(s.Surname)
+
+			if studentExists(students, s) {
+				fmt.Println("Student already exists")
+				return
+			}
 			
 			fmt.Print("Age: ")
 			fmt.Scan(&s.Age)
