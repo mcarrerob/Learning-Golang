@@ -1,9 +1,11 @@
 package main
-import "fmt"
-import ("encoding/json"
-		"os"
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+	"strings"
+	"sort"
 )
-import "strings"
 
 func saveStudentsToFile(){
 	data, err := json.MarshalIndent(students, "", "  ")
@@ -135,22 +137,24 @@ func totalstudents () {
 
 func searchStudent(){
 
-	var name string
+	var search string
 
-			fmt.Print("Student name: ")
-			fmt.Scan(&name)
+			fmt.Print("Student name or surname: ")
+			fmt.Scan(&search)
+
+			search = strings.ToLower(search)
 
 			found :=false
 
 			for _, student := range students {
 
-				if student.Name == name {
-					fmt.Println(student)
-					found = true
-					break
-				}
+				if strings.Contains(strings.ToLower(student.Name), search) ||
+					strings.Contains(strings.ToLower(student.Surname), search) {
 
+					fmt.Printf("%+v\n", student)
+					found = true
 			}
+		}
 			
 			if !found {
 				fmt.Println ("Student not found")
@@ -207,6 +211,57 @@ func viewAverage() {
 
 }
 
+func highestGrade() {
+
+	if len(students) == 0 {
+				fmt.Println("No students found")
+				return
+			}	
+	highest := -1.0
+	var topStudent student
+
+	for _, student := range students {
+
+		for _, grade := range student.Grades {
+			if grade > highest {
+				highest = grade
+				topStudent = student
+			}
+		}
+	}
+
+	fmt.Printf("Student with highest grade: %+v\n", topStudent)
+	fmt.Printf("Highest grade: %.2f\n", highest)
+}
+
+func averageGrade(s student) float64 {
+    var sum float64
+
+    for _, grade := range s.Grades {
+        sum += grade
+    }
+
+    return sum / float64(len(s.Grades))
+}
+
+func sortStudentsByGrade() {
+	sort.Slice(students, func(i, j int) bool {
+    return averageGrade(students[i]) > averageGrade(students[j])
+})
+
+    fmt.Println("Students sorted by average grade:")
+
+    for _, s := range students {
+        fmt.Printf(
+            "ID:%d | %s %s | Average: %.2f\n",
+            s.ID,
+            s.Name,
+            s.Surname,
+            averageGrade(s),
+        )
+    }
+}
+
 func deleteStudent(){
 	
 			var name string
@@ -253,9 +308,11 @@ func main () {
 		fmt.Println("4. Search for a student")
 		fmt.Println("5. Add Grade")
 		fmt.Println("6. View Average")
-		fmt.Println("7. Delete student")
-		fmt.Println("8. Exit")
-		
+		fmt.Println("7. Highest Grade")
+		fmt.Println("8. Sort Students by Average")
+		fmt.Println("9. Delete Student")
+		fmt.Println("10. Exit")
+
 		var option int
 		fmt.Print("Option: ")
 		fmt.Scan(&option)
@@ -275,8 +332,12 @@ func main () {
 		case 6:
 			viewAverage()
 		case 7:
+			highestGrade()
+		case 8:
+			sortStudentsByGrade()
+		case 9:
 			deleteStudent()
-		case 8: 
+		case 10:
 			fmt.Println("Bye!")
 			return
 		default:
