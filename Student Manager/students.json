@@ -1,57 +1,25 @@
 [
   {
     "ID": 1,
-    "Name": "Juan",
-    "Surname": "",
-    "Age": 10,
+    "Name": "Wild",
+    "Surname": "Project",
+    "Age": 3,
     "Grades": [
-      10
-    ]
+      9,
+      10,
+      12
+    ],
+    "Average": 10.333333333333334
   },
   {
     "ID": 2,
-    "Name": "Ana",
-    "Surname": "",
-    "Age": 11,
-    "Grades": [
-      11
-    ]
-  },
-  {
-    "ID": 3,
     "Name": "Lola",
     "Surname": "Flores",
-    "Age": 14,
+    "Age": 32,
     "Grades": [
-      14
-    ]
-  },
-  {
-    "ID": 4,
-    "Name": "Mario",
-    "Surname": "Kart",
-    "Age": 78,
-    "Grades": [
-      2
-    ]
-  },
-  {
-    "ID": 5,
-    "Name": "Mariant",
-    "Surname": "Calderón",
-    "Age": 16,
-    "Grades": [
-      1
-    ]
-  },
-  {
-    "ID": 6,
-    "Name": "Carla",
-    "Surname": "Quesada",
-    "Age": 19,
-    "Grades": [
-      50,
-      78
-    ]
+      19,
+      4
+    ],
+    "Average": 11.5
   }
 ]

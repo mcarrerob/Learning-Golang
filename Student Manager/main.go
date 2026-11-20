@@ -52,6 +52,7 @@ type student struct {
 	Surname string
 	Age int
 	Grades []float64
+	Average float64
 }
 
 
@@ -115,6 +116,8 @@ func addStudent() {
 				s.Grades = append(s.Grades, grade)
 			}
 
+			s.Average = calculateAverage(s.Grades)
+
 			students = append(students, s)
 
 			fmt.Println("Saved!")
@@ -122,6 +125,20 @@ func addStudent() {
 			
 			
 			saveStudentsToFile()
+}
+
+func calculateAverage(grades []float64) float64 {
+	if len(grades) == 0 {
+		return 0
+	}
+
+	var sum float64
+
+	for _, grade := range grades {
+		sum += grade
+	}
+
+	return sum / float64(len(grades))
 }
 
 func listStudents() {
@@ -179,6 +196,7 @@ func addGrade() {
 
 				if students[i].ID == id {
 					students[i].Grades = append(students[i].Grades, newgrade)
+					students[i].Average = calculateAverage(students[i].Grades)
 					fmt.Println("Grade added")
 					found = true
 					break
@@ -211,7 +229,7 @@ func viewAverage() {
 
 }
 
-func highestGrade() {
+func highestAverage() {
 
 	if len(students) == 0 {
 				fmt.Println("No students found")
@@ -222,17 +240,18 @@ func highestGrade() {
 
 	for _, student := range students {
 
-		for _, grade := range student.Grades {
-			if grade > highest {
-				highest = grade
-				topStudent = student
-			}
+		if averageGrade(student) > highest {
+			highest = averageGrade(student)
+			topStudent = student
 		}
 	}
+	
 
-	fmt.Printf("Student with highest grade: %+v\n", topStudent)
-	fmt.Printf("Highest grade: %.2f\n", highest)
+	fmt.Printf("Student with highest average: %+v\n", topStudent)
+	fmt.Printf("Highest average: %.2f\n", highest)
+
 }
+
 
 func averageGrade(s student) float64 {
     var sum float64
@@ -244,7 +263,7 @@ func averageGrade(s student) float64 {
     return sum / float64(len(s.Grades))
 }
 
-func sortStudentsByGrade() {
+/*func sortStudentsByGrade() {
 	sort.Slice(students, func(i, j int) bool {
     return averageGrade(students[i]) > averageGrade(students[j])
 })
@@ -260,6 +279,41 @@ func sortStudentsByGrade() {
             averageGrade(s),
         )
     }
+}*/ 
+
+func sortStudentsByAverage() {
+	var order int
+
+	fmt.Println("Sort order:")
+	fmt.Println("1. Ascending")
+	fmt.Println("2. Descending")
+	fmt.Print("Choose: ")
+	fmt.Scan(&order)
+
+	if order == 1 {
+		sort.Slice(students, func(i, j int) bool {
+			return averageGrade(students[i]) < averageGrade(students[j])
+		})
+	} else if order == 2 {
+		sort.Slice(students, func(i, j int) bool {
+			return averageGrade(students[i]) > averageGrade(students[j])
+		})
+	}	else {
+		fmt.Println("Invalid option")
+		return
+	}	
+
+	fmt.Println("\nStudents sorted by average grade:")
+
+	for _, s := range students {
+		fmt.Printf(
+			"ID:%d | %s %s | Average: %.2f\n",
+			s.ID,
+			s.Name,
+			s.Surname,
+			averageGrade(s),
+		)
+	}
 }
 
 func deleteStudent(){
@@ -308,7 +362,7 @@ func main () {
 		fmt.Println("4. Search for a student")
 		fmt.Println("5. Add Grade")
 		fmt.Println("6. View Average")
-		fmt.Println("7. Highest Grade")
+		fmt.Println("7. Highest Average")
 		fmt.Println("8. Sort Students by Average")
 		fmt.Println("9. Delete Student")
 		fmt.Println("10. Exit")
@@ -332,9 +386,9 @@ func main () {
 		case 6:
 			viewAverage()
 		case 7:
-			highestGrade()
+			highestAverage()
 		case 8:
-			sortStudentsByGrade()
+			sortStudentsByAverage()
 		case 9:
 			deleteStudent()
 		case 10:
