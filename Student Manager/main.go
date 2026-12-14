@@ -179,6 +179,85 @@ func searchStudent(){
 
 }
 
+func editStudent() {
+	var id int
+	var option int
+	
+	fmt.Print("Student ID: ")
+	fmt.Scan(&id)
+
+	for i := range students {
+		if students[i].ID == id {
+			fmt.Println("Student found:")
+			fmt.Printf("%+v\n", students[i])
+
+			fmt.Println("What do you want to edit?")
+			fmt.Println("1. Name")
+			fmt.Println("2. Surname")
+			fmt.Println("3. Age")
+			fmt.Println("4. Grades")
+			fmt.Println("5. Cancel")
+
+			fmt.Print("Option: ")
+			fmt.Scan(&option)
+
+			switch option {
+			case 1:
+				fmt.Print("New name: ")
+				fmt.Scan(&students[i].Name)
+			case 2:
+				fmt.Print("New surname: ")
+				fmt.Scan(&students[i].Surname)
+			case 3:
+				fmt.Print("New age: ")
+				fmt.Scan(&students[i].Age)
+			case 4:
+				
+				var gradeIndex int
+				var newGrade float64
+
+				fmt.Println("Current grades:")
+
+				for j, grade := range students[i].Grades {
+					fmt.Printf("%d. %.2f\n", j+1, grade)
+				}
+
+				fmt.Print("Which grade do you want to edit? ")
+				fmt.Scan(&gradeIndex)
+
+				if gradeIndex < 1 || gradeIndex > len(students[i].Grades) {
+					fmt.Println("Invalid grade number")
+					return
+				}
+
+				fmt.Print("New grade: ")
+				if _, err := fmt.Scan(&newGrade); err != nil {
+					fmt.Println("Invalid grade")
+					return
+				}
+
+				students[i].Grades[gradeIndex-1] = newGrade
+
+				fmt.Println("Grade updated!")
+			case 5:
+				fmt.Println("Edit cancelled")
+				return
+			default:
+				fmt.Println("Invalid option")
+				return
+			}
+
+			saveStudentsToFile()
+			fmt.Println("Student updated sucessfully!")
+			fmt.Printf("%+v\n", students[i])
+			return
+		}
+	}
+
+	fmt.Println("Student not found")
+}
+
+
 func addGrade() {
 
 	var id int
@@ -365,7 +444,8 @@ func main () {
 		fmt.Println("7. Highest Average")
 		fmt.Println("8. Sort Students by Average")
 		fmt.Println("9. Delete Student")
-		fmt.Println("10. Exit")
+		fmt.Println("10. Edit Student")
+		fmt.Println("11. Exit")
 
 		var option int
 		fmt.Print("Option: ")
@@ -392,6 +472,8 @@ func main () {
 		case 9:
 			deleteStudent()
 		case 10:
+			editStudent()
+		case 11:
 			fmt.Println("Bye!")
 			return
 		default:

@@ -1,12 +1,12 @@
 [
   {
     "ID": 1,
-    "Name": "Wild",
-    "Surname": "Project",
-    "Age": 3,
+    "Name": "Juan",
+    "Surname": "Pro2",
+    "Age": 22,
     "Grades": [
       9,
-      10,
+      11,
       12
     ],
     "Average": 10.333333333333334
